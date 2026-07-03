@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import { readDirectory } from '../lib/fileSystem';
 import type { FileEntry } from '../lib/fileSystem';
+import { FileIcon, FolderIcon, FolderOpenIcon, ChevronRightIcon, ChevronDownIcon } from '../icons';
 import ContextMenu from './ContextMenu';
 import styles from './ExplorerItem.module.css';
 
@@ -92,10 +93,10 @@ export default function ExplorerItem({ entry, onClick, depth = 0, parentHandle, 
         onContextMenu={handleContextMenu}
       >
         {isDirectory && (
-          <span className={styles.chevron}>{expanded ? '▼' : '▶'}</span>
+          <span className={styles.chevron}>{expanded ? <ChevronDownIcon size={10} /> : <ChevronRightIcon size={10} />}</span>
         )}
         <span className={styles.icon}>
-          {isDirectory ? (expanded ? '📂' : '📁') : `📄`}
+          {isDirectory ? (expanded ? <FolderOpenIcon size={16} /> : <FolderIcon size={16} />) : <FileIcon size={16} />}
         </span>
         {renaming ? (
           <input

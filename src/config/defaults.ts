@@ -3,7 +3,7 @@ import type { UserConfig } from './schema';
 export function getDefaultConfig(): UserConfig {
   return {
     theme: 'dark',
-    fontFamily: "'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace",
+    fontFamily: "'JetBrainsMono Nerd Font', 'JetBrains Mono', 'Fira Code', 'Consolas', monospace",
     fontSize: 14,
     tabSize: 2,
     wordWrap: 'off',

@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { readDirectory } from '../lib/fileSystem';
 import type { FileEntry } from '../lib/fileSystem';
 import { useEditorStore } from '../store/editorStore';
+import { FileIcon, FolderIcon } from '../icons';
 import ExplorerItem from './ExplorerItem';
 import ContextMenu from './ContextMenu';
 import styles from './Explorer.module.css';
@@ -86,10 +87,10 @@ export default function Explorer({ directoryHandle, onOpenFile, onOpenFolder }: 
         <p className={styles.emptyText}>Abre una carpeta para explorar archivos</p>
         <div className={styles.emptyActions}>
           <button className={styles.emptyBtn} onClick={onOpenFile}>
-            📄 Abrir archivo
+            <FileIcon size={14} /> Abrir archivo
           </button>
           <button className={styles.emptyBtn} onClick={onOpenFolder}>
-            📁 Abrir carpeta
+            <FolderIcon size={14} /> Abrir carpeta
           </button>
         </div>
       </div>
@@ -109,14 +110,14 @@ export default function Explorer({ directoryHandle, onOpenFile, onOpenFolder }: 
             title="Nuevo Archivo"
             onClick={() => setNewEntryTarget({ name: '', kind: 'file' })}
           >
-            +
+            <FileIcon size={14} />
           </button>
           <button
             className={styles.headerBtn}
             title="Nueva Carpeta"
             onClick={() => setNewEntryTarget({ name: '', kind: 'directory' })}
           >
-            📁
+            <FolderIcon size={14} />
           </button>
         </div>
       </div>
@@ -135,7 +136,7 @@ export default function Explorer({ directoryHandle, onOpenFile, onOpenFolder }: 
             style={{ paddingLeft: '24px' }}
           >
             <span className={styles.icon}>
-              {newEntryTarget.kind === 'directory' ? '📁' : '📄'}
+              {newEntryTarget.kind === 'directory' ? <FolderIcon size={14} /> : <FileIcon size={14} />}
             </span>
             <input
               className={styles.newEntryInput}

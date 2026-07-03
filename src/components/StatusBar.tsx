@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { isFileSystemAccessSupported } from '../lib/fileSystem';
+import { SaveIcon, WarningIcon } from '../icons';
 import styles from './StatusBar.module.css';
 
 interface StatusBarProps {
@@ -23,13 +24,13 @@ export default function StatusBar({ onSave }: StatusBarProps) {
         <span className={styles.item}>VS Web</span>
         {!isFileSystemAccessSupported() && (
           <span className={styles.item} title="Usa Chrome, Edge o Brave para editar archivos locales">
-            ⚠️ Chromium requerido
+            <WarningIcon size={14} /> Chromium requerido
           </span>
         )}
       </div>
       <div className={styles.right}>
         <button className={styles.button} onClick={onSave} title="Guardar (Ctrl+S)">
-          💾 Guardar
+          <SaveIcon size={14} /> Guardar
         </button>
         <span className={styles.item}>{windowSize.width}×{windowSize.height}</span>
       </div>

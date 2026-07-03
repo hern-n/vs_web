@@ -1,3 +1,4 @@
+import { FileIcon, FolderIcon } from '../icons';
 import styles from './WelcomePanel.module.css';
 
 interface WelcomePanelProps {
@@ -15,7 +16,7 @@ export default function WelcomePanel({ onOpenFile, onOpenFolder, folderOpen }: W
 
         <div className={styles.actions}>
           <button className={styles.btn} onClick={onOpenFile}>
-            <span className={styles.btnIcon}>📄</span>
+            <span className={styles.btnIcon}><FileIcon size={18} /></span>
             <span className={styles.btnLabel}>Abrir archivo</span>
             <span className={styles.btnKey}>Ctrl+O</span>
           </button>
@@ -24,7 +25,7 @@ export default function WelcomePanel({ onOpenFile, onOpenFolder, folderOpen }: W
             onClick={folderOpen ? undefined : onOpenFolder}
             title={folderOpen ? 'Ya hay una carpeta abierta' : 'Abrir carpeta'}
           >
-            <span className={styles.btnIcon}>📁</span>
+            <span className={styles.btnIcon}><FolderIcon size={18} /></span>
             <span className={styles.btnLabel}>
               {folderOpen ? 'Carpeta abierta' : 'Abrir carpeta'}
             </span>

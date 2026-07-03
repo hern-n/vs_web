@@ -1,3 +1,4 @@
+import { FolderIcon, SearchIcon, SettingsIcon } from '../icons';
 import styles from './ActivityBar.module.css';
 
 type ViewId = 'explorer' | 'search' | 'settings' | null;
@@ -7,10 +8,10 @@ interface ActivityBarProps {
   onViewChange: (view: ViewId) => void;
 }
 
-const views: { id: ViewId; icon: string; label: string }[] = [
-  { id: 'explorer', icon: '📁', label: 'Explorador' },
-  { id: 'search', icon: '🔍', label: 'Buscar' },
-  { id: 'settings', icon: '⚙️', label: 'Configuración' },
+const views: { id: ViewId; icon: React.ReactNode; label: string }[] = [
+  { id: 'explorer', icon: <FolderIcon size={20} />, label: 'Explorador' },
+  { id: 'search', icon: <SearchIcon size={20} />, label: 'Buscar' },
+  { id: 'settings', icon: <SettingsIcon size={20} />, label: 'Configuración' },
 ];
 
 export default function ActivityBar({ activeView, onViewChange }: ActivityBarProps) {
