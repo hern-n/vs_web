@@ -22,9 +22,13 @@
 }
 
 .button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   background: none;
   border: none;
   color: inherit;
+  font-family: inherit;
   font-size: 12px;
   cursor: pointer;
   padding: 0 4px;

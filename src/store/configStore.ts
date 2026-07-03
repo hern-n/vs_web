@@ -13,13 +13,30 @@ interface ConfigState {
   save: (directoryHandle?: FileSystemDirectoryHandle) => Promise<void>;
 }
 
+function applyTheme(theme: string): void {
+  document.documentElement.setAttribute('data-theme', theme);
+  try { localStorage.setItem('vsweb-theme', theme); } catch {}
+}
+
+function loadSavedTheme(): string {
+  try {
+    const saved = localStorage.getItem('vsweb-theme');
+    if (saved) return saved;
+  } catch {}
+  return getDefaultConfig().theme;
+}
+
+const initialTheme = loadSavedTheme();
+applyTheme(initialTheme);
+
 export const useConfigStore = create<ConfigState>((set, get) => ({
-  config: getDefaultConfig(),
+  config: { ...getDefaultConfig(), theme: loadSavedTheme() },
   errors: [],
   loaded: false,
 
   load: async (directoryHandle) => {
-    const result = await loadConfig(directoryHandle);
+    const savedTheme = loadSavedTheme();
+    const result = await loadConfig(directoryHandle, savedTheme);
     set({ config: result.config, errors: result.errors, loaded: true });
     applyTheme(result.config.theme);
   },
@@ -39,8 +56,3 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
     await saveConfig(directoryHandle, config);
   },
 }));
-
-function applyTheme(theme: 'dark' | 'light'): void {
-  document.body.classList.remove('theme-dark', 'theme-light');
-  document.body.classList.add(`theme-${theme}`);
-}

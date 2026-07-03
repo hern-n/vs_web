@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import { isFileSystemAccessSupported, openFile, openDirectory, saveFile } from './lib/fileSystem';
 import { registerCommand } from './lib/commands';
 import { useEditorStore } from './store/editorStore';
@@ -9,11 +10,12 @@ import Sidebar from './components/Sidebar';
 import EditorArea from './components/EditorArea';
 import StatusBar from './components/StatusBar';
 import UnsupportedBanner from './components/UnsupportedBanner';
+import ThemePicker from './components/ThemePicker';
 import styles from './App.module.css';
 
 type ViewId = 'explorer' | 'search' | 'settings' | null;
 
-export default function App() {
+function MainLayout() {
   const [activeView, setActiveView] = useState<ViewId>('explorer');
 
   const editorStore = useEditorStore();
@@ -63,7 +65,6 @@ export default function App() {
         editorStore.openFile('config.json', content, handle);
         setActiveView('explorer');
       } catch {
-        // config.json no existe, crear uno
         const handle = await dirHandle.getFileHandle('config.json', { create: true });
         const defaultConfig = JSON.stringify(configStore.config, null, 2);
         const writable = await handle.createWritable();
@@ -112,10 +113,9 @@ export default function App() {
   useKeyboardShortcuts();
 
   const supported = isFileSystemAccessSupported();
-  const config = configStore.config;
 
   return (
-    <div className={`${styles.app} theme-${config.theme}`}>
+    <div className={styles.app}>
       {!supported && <UnsupportedBanner />}
       <div className={styles.layout}>
         <ActivityBar activeView={activeView} onViewChange={setActiveView} />
@@ -124,5 +124,14 @@ export default function App() {
       </div>
       <StatusBar onSave={handleSave} />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<MainLayout />} />
+      <Route path="/themes" element={<ThemePicker />} />
+    </Routes>
   );
 }

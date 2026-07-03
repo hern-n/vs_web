@@ -14,7 +14,7 @@ export function getConfigFileHandle(): FileSystemFileHandle | null {
   return configJsonFileHandle;
 }
 
-export async function loadConfig(directoryHandle?: FileSystemDirectoryHandle): Promise<ValidationResult> {
+export async function loadConfig(directoryHandle?: FileSystemDirectoryHandle, fallbackTheme?: string): Promise<ValidationResult> {
   if (directoryHandle) {
     try {
       const handle = await directoryHandle.getFileHandle(CONFIG_FILENAME);
@@ -22,19 +22,29 @@ export async function loadConfig(directoryHandle?: FileSystemDirectoryHandle): P
       const file = await handle.getFile();
       const text = await file.text();
       const raw = JSON.parse(text);
-      return validateConfig(raw);
+      const result = validateConfig(raw);
+      if (fallbackTheme && !('theme' in raw)) {
+        result.config.theme = fallbackTheme;
+      }
+      return result;
     } catch (e) {
       if (e instanceof DOMException && e.name === 'NotFoundError') {
-        return { config: getDefaultConfig(), errors: [] };
+        const config = getDefaultConfig();
+        if (fallbackTheme) config.theme = fallbackTheme;
+        return { config, errors: [] };
       }
+      const config = getDefaultConfig();
+      if (fallbackTheme) config.theme = fallbackTheme;
       return {
-        config: getDefaultConfig(),
+        config,
         errors: [`Error al leer config.json: ${e instanceof Error ? e.message : String(e)}`],
       };
     }
   }
 
-  return { config: getDefaultConfig(), errors: [] };
+  const config = getDefaultConfig();
+  if (fallbackTheme) config.theme = fallbackTheme;
+  return { config, errors: [] };
 }
 
 export async function saveConfig(directoryHandle: FileSystemDirectoryHandle | undefined, config: UserConfig): Promise<void> {

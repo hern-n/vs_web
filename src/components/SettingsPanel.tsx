@@ -1,10 +1,28 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useConfigStore } from '../store/configStore';
+import { THEME_NAMES } from '../config/schema';
+import { PaletteIcon } from '../icons';
 import styles from './SettingsPanel.module.css';
 
 export default function SettingsPanel() {
   const config = useConfigStore(s => s.config);
   const updateConfig = useConfigStore(s => s.updateConfig);
   const save = useConfigStore(s => s.save);
+  const navigate = useNavigate();
+  const [themeInput, setThemeInput] = useState(config.theme);
+  const [themeError, setThemeError] = useState('');
+
+  const handleThemeChange = (value: string) => {
+    setThemeInput(value);
+    setThemeError('');
+    const trimmed = value.trim().toLowerCase();
+    if (THEME_NAMES.includes(trimmed as typeof THEME_NAMES[number])) {
+      updateConfig({ theme: trimmed });
+    } else if (value.length > 0) {
+      setThemeError('Tema no válido');
+    }
+  };
 
   return (
     <div className={styles.panel}>
@@ -12,14 +30,22 @@ export default function SettingsPanel() {
       <div className={styles.body}>
         <label className={styles.field}>
           <span className={styles.label}>Tema</span>
-          <select
-            className={styles.select}
-            value={config.theme}
-            onChange={(e) => updateConfig({ theme: e.target.value as 'dark' | 'light' })}
-          >
-            <option value="dark">Oscuro</option>
-            <option value="light">Claro</option>
-          </select>
+          <div className={styles.themeRow}>
+            <input
+              className={`${styles.input} ${themeError ? styles.inputError : ''}`}
+              value={themeInput}
+              onChange={(e) => handleThemeChange(e.target.value)}
+              placeholder="Ej: dracula"
+            />
+            <button
+              className={styles.themeBtn}
+              onClick={() => navigate('/themes')}
+              title="Ver temas"
+            >
+              <PaletteIcon size={18} />
+            </button>
+          </div>
+          {themeError && <span className={styles.error}>{themeError}</span>}
         </label>
 
         <label className={styles.field}>

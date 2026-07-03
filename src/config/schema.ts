@@ -1,5 +1,23 @@
+export const THEME_NAMES = [
+  'monocolor', 'monocolor-light',
+  'dracula', 'dracula-light',
+  'catppuccin', 'catppuccin-light',
+  'one-dark', 'one-dark-light',
+  'nord', 'nord-light',
+  'solarized', 'solarized-light',
+  'monokai', 'monokai-light',
+  'tokyo-night', 'tokyo-night-light',
+  'gruvbox', 'gruvbox-light',
+  'night-owl', 'night-owl-light',
+  'ayu', 'ayu-light',
+  'synthwave-84', 'synthwave-84-light',
+  'rose-pine', 'rose-pine-light',
+] as const;
+
+export type ThemeName = typeof THEME_NAMES[number];
+
 export interface UserConfig {
-  theme: 'dark' | 'light';
+  theme: string;
   fontFamily: string;
   fontSize: number;
   tabSize: number;
@@ -30,10 +48,10 @@ export function validateConfig(raw: unknown): ValidationResult {
 
   const obj = raw as Record<string, unknown>;
 
-  if (obj.theme === 'dark' || obj.theme === 'light') {
+  if (typeof obj.theme === 'string' && THEME_NAMES.includes(obj.theme as ThemeName)) {
     config.theme = obj.theme;
   } else if (obj.theme !== undefined) {
-    errors.push(`theme inválido: "${obj.theme}". Usando "dark".`);
+    errors.push(`tema inválido: "${obj.theme}". Usando "monocolor".`);
   }
 
   if (typeof obj.fontFamily === 'string' && obj.fontFamily.length > 0) {

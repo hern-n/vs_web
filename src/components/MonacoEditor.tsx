@@ -25,10 +25,12 @@ export default function MonacoEditor({
 }: MonacoEditorProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
+  const monacoTheme = config.theme.includes('-light') ? 'vs' : 'vs-dark';
+
   const { revealLine } = useMonaco(containerRef, {
     value: file.content,
     language: file.language,
-    theme: config.theme === 'dark' ? 'vs-dark' : 'vs',
+    theme: monacoTheme,
     fontFamily: config.fontFamily,
     fontSize: config.fontSize,
     tabSize: config.tabSize,
