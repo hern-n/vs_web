@@ -1,3 +1,6 @@
+import { FOLDER_GLYPH_CLOSED, FOLDER_GLYPH_OPEN } from '../lib/fileIconMap'
+import { getFileIcon } from '../lib/fileIcons'
+
 interface IconProps {
   size?: number;
   className?: string;
@@ -12,48 +15,43 @@ export function FileIcon({ size = 20, className }: IconProps) {
   );
 }
 
-export function FolderIcon({ size = 20, className }: IconProps) {
+function nerdFontSpan(_glyph: string, size: number, color: string) {
   const s = size + 2;
+  return {
+    fontFamily: '"JetBrainsMono Nerd Font"',
+    fontSize: `${size}px`,
+    lineHeight: `${s}px`,
+    width: `${s}px`,
+    height: `${s}px`,
+    flexShrink: 0,
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    color,
+  } as const;
+}
+
+export function FileTypeIcon({ filename, size = 16, className }: { filename: string; size?: number; className?: string }) {
+  const icon = getFileIcon(filename);
   return (
-    <span
-      className={className}
-      style={{
-        fontFamily: '"JetBrainsMono Nerd Font"',
-        fontSize: `${size}px`,
-        lineHeight: `${s}px`,
-        width: `${s}px`,
-        height: `${s}px`,
-        flexShrink: 0,
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        color: 'currentColor',
-      }}
-    >
-      {'\uF07B'}
+    <span className={className} style={nerdFontSpan(icon.glyph, size, icon.color)}>
+      {icon.glyph}
+    </span>
+  );
+}
+
+export function FolderIcon({ size = 20, className }: IconProps) {
+  return (
+    <span className={className} style={nerdFontSpan(FOLDER_GLYPH_CLOSED, size, 'currentColor')}>
+      {FOLDER_GLYPH_CLOSED}
     </span>
   );
 }
 
 export function FolderOpenIcon({ size = 20, className }: IconProps) {
-  const s = size + 2;
   return (
-    <span
-      className={className}
-      style={{
-        fontFamily: '"JetBrainsMono Nerd Font"',
-        fontSize: `${size}px`,
-        lineHeight: `${s}px`,
-        width: `${s}px`,
-        height: `${s}px`,
-        flexShrink: 0,
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        color: 'currentColor',
-      }}
-    >
-      {'\uF07C'}
+    <span className={className} style={nerdFontSpan(FOLDER_GLYPH_OPEN, size, 'currentColor')}>
+      {FOLDER_GLYPH_OPEN}
     </span>
   );
 }

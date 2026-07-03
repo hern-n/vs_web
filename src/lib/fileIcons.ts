@@ -1,48 +1,23 @@
-const iconMap: Record<string, string> = {
-  js: 'JS',
-  jsx: 'JSX',
-  ts: 'TS',
-  tsx: 'TSX',
-  html: 'HTML',
-  htm: 'HTML',
-  css: 'CSS',
-  scss: 'SCSS',
-  less: 'LESS',
-  json: 'JSON',
-  md: 'MD',
-  py: 'PY',
-  rs: 'RS',
-  go: 'GO',
-  java: 'JAVA',
-  c: 'C',
-  cpp: 'CPP',
-  h: 'H',
-  yml: 'YML',
-  yaml: 'YAML',
-  toml: 'TOML',
-  xml: 'XML',
-  svg: 'SVG',
-  txt: 'TXT',
-  env: 'ENV',
-  gitignore: 'GIT',
-  sh: 'SH',
-  bat: 'BAT',
-  ps1: 'PS1',
-  lock: 'LOCK',
-  sql: 'SQL',
-  rb: 'RB',
-  php: 'PHP',
-  swift: 'SWIFT',
-  kt: 'KT',
-  dart: 'DART',
-  vue: 'VUE',
-  svelte: 'SVELTE',
-};
+import { FILE_ICONS, DEFAULT_FILE_GLYPH, type FileIconEntry } from './fileIconMap'
 
-export function getFileIcon(filename: string): string {
-  const parts = filename.split('.');
-  if (parts.length < 2) return 'FILE';
+export function getFileIcon(filename: string): FileIconEntry {
+  if (!filename.includes('.')) {
+    return FILE_ICONS[filename.toLowerCase()] || { glyph: DEFAULT_FILE_GLYPH, color: '#b0b0b0' }
+  }
 
-  const ext = parts[parts.length - 1].toLowerCase();
-  return iconMap[ext] || 'FILE';
+  const firstDot = filename.indexOf('.')
+  const firstExt = filename.slice(firstDot + 1).toLowerCase()
+  if (FILE_ICONS[firstExt]) {
+    return FILE_ICONS[firstExt]
+  }
+
+  const lastDot = filename.lastIndexOf('.')
+  if (lastDot !== firstDot) {
+    const lastExt = filename.slice(lastDot + 1).toLowerCase()
+    if (FILE_ICONS[lastExt]) {
+      return FILE_ICONS[lastExt]
+    }
+  }
+
+  return { glyph: DEFAULT_FILE_GLYPH, color: '#b0b0b0' }
 }

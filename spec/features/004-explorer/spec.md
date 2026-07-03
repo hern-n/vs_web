@@ -13,7 +13,13 @@ El explorador es la principal forma de navegar y abrir archivos. Sin él, el usu
 ## Criterios de aceptación
 
 - [ ] Al abrir una carpeta (feature 003), el árbol de archivos se muestra en la sidebar.
-- [ ] Cada archivo tiene un icono que coincide con su tipo (JS → JS icon, HTML → HTML icon, etc.).
+- [ ] Cada archivo tiene un icono Nerd Font con color que coincide con su tipo (`.py` → icono Python azul, `.html` → icono HTML naranja, etc.).
+  - **Lookup en 2 pasos:**
+    1. Primero se toma la extensión a partir del **primer punto** en el nombre (ej: `.env.local` → `env.local`).
+    2. Si no se encuentra en la tabla, se toma la extensión a partir del **último punto** (ej: `.eslintrc.json` → `json`).
+    3. Si tampoco se encuentra, se usa el icono genérico por defecto (`\uF016`).
+  - Las entradas del mapa de iconos viven en `src/lib/fileIconMap.ts`, archivo separado que crecerá con el tiempo.
+- [ ] Las carpetas usan `\uF07B` (cerrada) y `\uF07C` (abierta) con el color del texto por defecto.
 - [ ] Las carpetas son expandibles/colapsables.
 - [ ] Hover sobre archivos/carpetas muestra fondo resaltado.
 - [ ] Al hacer clic en un archivo, se abre/carga en el editor.
