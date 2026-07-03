@@ -7,7 +7,7 @@
 3. **003 · File System API** — Abrir/guardar archivos y directorios locales.
 4. **004 · Explorador de archivos** — Árbol de archivos en la sidebar.
 5. **005 · Sistema de configuración** — `config.json` con schema, defaults y persistencia.
-6. **006 · Temas** — Tema oscuro/claro, cambio en vivo desde configuración.
+6. **006 · Temas** ✅ — 26 temas (13 familias × 2 variantes), selector textual en Settings, galería `/themes` con previews, botón paleta en ActivityBar.
 7. **007 · Atajos de teclado** — Keybindings configurables vía `config.json`.
 8. **008 · Pestañas** — Múltiples archivos abiertos con tabs.
 9. **009 · Búsqueda en archivos** — Buscar texto en el explorador.

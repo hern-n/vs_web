@@ -6,7 +6,8 @@
 - **Framework UI:** React 19 + Vite 6
 - **Editor:** `monaco-editor` ^0.52 (mismo engine que VS Code)
 - **Estado global:** Zustand 5
-- **Estilos:** CSS Modules + variables CSS nativas (sistema de tokens propio)
+- **Routing:** react-router-dom (rutas `/` y `/themes`)
+- **Estilos:** CSS Modules + variables CSS nativas (sistema de tokens propio con 26 temas)
 - **File System API:** File System Access API nativa de Chromium (`showDirectoryPicker`, `showOpenFilePicker`, `showSaveFilePicker`)
 - **Tests:** Vitest + Testing Library (cuando aplique)
 - **Despliegue:** Vercel (SPA static, sin funciones serverless)
@@ -14,7 +15,7 @@
 
 ## Archivos clave
 
-- `src/components/App.tsx` — Componente raíz, orquesta el layout completo.
+- `src/App.tsx` — Componente raíz, orquesta el layout completo con rutas (`/` y `/themes`).
 - `src/components/Editor.tsx` — Wrapper sobre Monaco Editor con configuración reactiva.
 - `src/components/Explorer.tsx` — Árbol de archivos del directorio abierto.
 - `src/lib/fileSystem.ts` — Capa de abstracción sobre File System Access API.
@@ -22,7 +23,8 @@
 - `src/config/manager.ts` — Carga, guarda y valida la configuración del usuario.
 - `src/store/editorStore.ts` — Estado global del editor (archivos abiertos, activo, contenido).
 - `src/store/configStore.ts` — Estado global de la configuración con persistencia.
-- `src/styles/variables.css` — Tokens de diseño (colores, fuentes, espaciados).
+- `src/styles/variables.css` — Tokens de diseño (reset, fuentes, layout).
+- `src/styles/themes/` — 13 archivos CSS de temas + barrel + `tokens.ts`.
 
 ## Comandos
 
@@ -44,7 +46,7 @@
 
 ## Estilo visual
 
-- **Sistema de color:** Conjunto de variables CSS (token) que replican la paleta de VS Code. Dos temas: oscuro (default) y claro.
+- **Sistema de color:** Conjunto de variables CSS (token) con 26 temas (13 familias × 2 variantes). Tema por defecto: `monocolor` (B&N).
 - **Tipografía:** `'Cascadia Code', 'Fira Code', 'JetBrains Mono', monospace` para editor. Sistema: `-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif` para UI.
 - **Layout:** Flexbox. Activity bar 48px, sidebar 260px (colapsable), status bar 22px.
 - **Responsive:** Sin responsive. El editor requiere un mínimo de 800px de ancho. Se muestra advertencia si la ventana es muy pequeña.
