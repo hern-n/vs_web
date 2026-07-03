@@ -1,7 +1,7 @@
-import { useEditorStore } from '../store/editorStore';
+import { useEditorStore } from '../../store/editorStore';
 import Explorer from './Explorer';
-import SearchPanel from './SearchPanel';
-import SettingsPanel from './SettingsPanel';
+import SearchPanel from '../panels/SearchPanel';
+import SettingsPanel from '../panels/SettingsPanel';
 import styles from './Sidebar.module.css';
 
 interface SidebarProps {

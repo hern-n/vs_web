@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/logo", "destination": "/vsweblogo.svg" },
+    { "source": "/api/logo", "destination": "/logo.svg" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [

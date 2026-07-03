@@ -1,8 +1,8 @@
 import { useState, useCallback } from 'react';
-import { readDirectory } from '../lib/fileSystem';
-import type { FileEntry } from '../lib/fileSystem';
-import { FileTypeIcon, FolderIcon, FolderOpenIcon, ChevronRightIcon, ChevronDownIcon } from '../icons';
-import ContextMenu from './ContextMenu';
+import { readDirectory } from '../../lib/fileSystem';
+import type { FileEntry } from '../../lib/fileSystem';
+import { FileTypeIcon, FolderIcon, FolderOpenIcon, ChevronRightIcon, ChevronDownIcon } from '../../icons';
+import ContextMenu from '../ui/ContextMenu';
 import styles from './ExplorerItem.module.css';
 
 interface ExplorerItemProps {
@@ -46,7 +46,7 @@ export default function ExplorerItem({ entry, onClick, depth = 0, parentHandle, 
       setRenaming(false);
       return;
     }
-    const { renameEntry } = await import('../lib/fileSystem');
+    const { renameEntry } = await import('../../lib/fileSystem');
     const result = await renameEntry(parentHandle, entry.name, newName.trim(), entry.kind);
     if (result.ok) {
       setRenaming(false);
@@ -68,7 +68,7 @@ export default function ExplorerItem({ entry, onClick, depth = 0, parentHandle, 
     if (!parentHandle) return;
     const confirmed = window.confirm(`Eliminar "${entry.name}"?`);
     if (!confirmed) return;
-    const { deleteEntry } = await import('../lib/fileSystem');
+    const { deleteEntry } = await import('../../lib/fileSystem');
     const result = await deleteEntry(parentHandle, entry.name, entry.kind);
     if (result.ok) {
       onRefresh?.();

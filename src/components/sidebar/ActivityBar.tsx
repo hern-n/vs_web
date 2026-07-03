@@ -1,5 +1,5 @@
 import { useNavigate, useLocation } from 'react-router-dom';
-import { FolderIcon, SearchIcon, SettingsIcon, PaletteIcon } from '../icons';
+import { FolderIcon, SearchIcon, SettingsIcon, PaletteIcon } from '../../icons';
 import styles from './ActivityBar.module.css';
 
 type ViewId = 'explorer' | 'search' | 'settings' | null;

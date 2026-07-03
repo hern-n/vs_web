@@ -6,12 +6,12 @@ import { saveSession, loadSession, saveDirectoryHandle, loadDirectoryHandle, cle
 import { useEditorStore } from './store/editorStore';
 import { useConfigStore } from './store/configStore';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
-import ActivityBar from './components/ActivityBar';
-import Sidebar from './components/Sidebar';
-import EditorArea from './components/EditorArea';
-import StatusBar from './components/StatusBar';
-import UnsupportedBanner from './components/UnsupportedBanner';
-import ThemePicker from './components/ThemePicker';
+import ActivityBar from './components/sidebar/ActivityBar';
+import Sidebar from './components/sidebar/Sidebar';
+import EditorArea from './components/editor/EditorArea';
+import StatusBar from './components/ui/StatusBar';
+import UnsupportedBanner from './components/ui/UnsupportedBanner';
+import ThemePicker from './components/ui/ThemePicker';
 import styles from './App.module.css';
 
 type ViewId = 'explorer' | 'search' | 'settings' | null;

@@ -1,7 +1,7 @@
 import { useRef, useEffect } from 'react';
-import { useMonaco } from '../lib/useMonaco';
-import { applyMonacoTheme } from '../lib/monacoTheme';
-import type { UserConfig } from '../config/schema';
+import { useMonaco } from '../../lib/useMonaco';
+import { applyMonacoTheme } from '../../lib/monacoTheme';
+import type { UserConfig } from '../../config/schema';
 import styles from './MonacoEditor.module.css';
 
 interface MonacoEditorProps {

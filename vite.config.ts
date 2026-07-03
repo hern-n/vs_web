@@ -10,7 +10,7 @@ export default defineConfig({
       name: 'api-logo',
       configureServer(server) {
         server.middlewares.use('/api/logo', (_req, res) => {
-          const svg = readFileSync(resolve('public/vsweblogo.svg'), 'utf-8');
+          const svg = readFileSync(resolve('public/logo.svg'), 'utf-8');
           res.setHeader('Content-Type', 'image/svg+xml');
           res.setHeader('Cache-Control', 'no-cache');
           res.end(svg);

@@ -1,8 +1,8 @@
 import { useCallback, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useConfigStore } from '../store/configStore';
-import { THEMES, type ThemeDef } from '../styles/themes/tokens';
-import { PaletteIcon } from '../icons';
+import { useConfigStore } from '../../store/configStore';
+import { THEMES, type ThemeDef } from '../../styles/themes/tokens';
+import { PaletteIcon } from '../../icons';
 import styles from './ThemePicker.module.css';
 
 const PYTHON_SNIPPET = `import os

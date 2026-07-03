@@ -1,10 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
-import { readDirectory } from '../lib/fileSystem';
-import type { FileEntry } from '../lib/fileSystem';
-import { useEditorStore } from '../store/editorStore';
-import { FileIcon, FolderIcon } from '../icons';
+import { readDirectory } from '../../lib/fileSystem';
+import type { FileEntry } from '../../lib/fileSystem';
+import { useEditorStore } from '../../store/editorStore';
+import { FileIcon, FolderIcon } from '../../icons';
 import ExplorerItem from './ExplorerItem';
-import ContextMenu from './ContextMenu';
+import ContextMenu from '../ui/ContextMenu';
 import styles from './Explorer.module.css';
 
 interface ExplorerProps {
@@ -49,7 +49,7 @@ export default function Explorer({ directoryHandle, onOpenFile, onOpenFolder, on
       return;
     }
     if (newEntryTarget.kind === 'file') {
-      const { createFile } = await import('../lib/fileSystem');
+      const { createFile } = await import('../../lib/fileSystem');
       const result = await createFile(directoryHandle, trimmed);
       if (result.ok) {
         const file = await result.value.getFile();
@@ -57,7 +57,7 @@ export default function Explorer({ directoryHandle, onOpenFile, onOpenFolder, on
         editorOpenFile(trimmed, content, result.value);
       }
     } else {
-      const { createDirectory } = await import('../lib/fileSystem');
+      const { createDirectory } = await import('../../lib/fileSystem');
       await createDirectory(directoryHandle, trimmed);
     }
     setNewEntryTarget(null);

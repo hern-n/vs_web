@@ -1,4 +1,4 @@
-import { useEditorStore } from '../store/editorStore';
+import { useEditorStore } from '../../store/editorStore';
 import Tab from './Tab';
 import styles from './Tabs.module.css';
 

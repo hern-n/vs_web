@@ -1,4 +1,4 @@
-import { FileIcon, FolderIcon } from '../icons';
+import { FileIcon, FolderIcon } from '../../icons';
 import styles from './WelcomePanel.module.css';
 
 interface WelcomePanelProps {

@@ -1,6 +1,6 @@
-import { useEditorStore } from '../store/editorStore';
-import { useConfigStore } from '../store/configStore';
-import WelcomePanel from './WelcomePanel';
+import { useEditorStore } from '../../store/editorStore';
+import { useConfigStore } from '../../store/configStore';
+import WelcomePanel from '../panels/WelcomePanel';
 import MonacoEditor from './MonacoEditor';
 import styles from './Editor.module.css';
 

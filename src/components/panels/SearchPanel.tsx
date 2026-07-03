@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef } from 'react';
-import { useEditorStore } from '../store/editorStore';
+import { useEditorStore } from '../../store/editorStore';
 import styles from './SearchPanel.module.css';
 
 export default function SearchPanel() {

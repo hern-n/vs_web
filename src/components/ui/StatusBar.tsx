@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { isFileSystemAccessSupported } from '../lib/fileSystem';
-import { SaveIcon, WarningIcon } from '../icons';
+import { isFileSystemAccessSupported } from '../../lib/fileSystem';
+import { SaveIcon, WarningIcon } from '../../icons';
 import styles from './StatusBar.module.css';
 
 interface StatusBarProps {

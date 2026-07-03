@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useConfigStore } from '../store/configStore';
-import { THEME_NAMES } from '../config/schema';
-import { PaletteIcon } from '../icons';
+import { useConfigStore } from '../../store/configStore';
+import { THEME_NAMES } from '../../config/schema';
+import { PaletteIcon } from '../../icons';
 import styles from './SettingsPanel.module.css';
 
 export default function SettingsPanel() {
