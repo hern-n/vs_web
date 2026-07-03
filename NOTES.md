@@ -1,2 +1,0 @@
-- Copiar los iconos de archvios y carpetas desde devdashboard
-- Hacer ajustable la ventana del minimapa (con cursos arrastrable).
