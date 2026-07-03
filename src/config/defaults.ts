@@ -2,7 +2,7 @@ import type { UserConfig } from './schema';
 
 export function getDefaultConfig(): UserConfig {
   return {
-    theme: 'monocolor',
+    theme: 'one-dark',
     fontFamily: "'JetBrainsMono Nerd Font', 'JetBrains Mono', 'Fira Code', 'Consolas', monospace",
     fontSize: 14,
     tabSize: 2,

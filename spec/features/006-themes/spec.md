@@ -17,7 +17,7 @@ Personalización visual profunda. Los temas de programación clásicos (Dracula,
 ## Criterios de aceptación
 
 - [x] `config.json` guarda `theme: "dracula"` (string plano) — cualquiera de los 26 IDs
-- [x] Validación: si el tema en config.json no está en `THEME_NAMES`, se usa el default (`monocolor`) y se muestra error
+- [x] Validación: si el tema en config.json no está en `THEME_NAMES`, se usa el default (`one-dark`) y se muestra error
 - [x] Settings tiene un **input text** para escribir el nombre del tema + botón con icono SVG de paleta "Ver temas" que navega a `/themes`
 - [x] Ruta `/themes` muestra galería scrollable con los 26 temas
 - [x] Cada bloque incluye: nombre del tema, preview del editor (navbar ficticia + card ficticia), preview de syntax highlighting (código Python con colores del tema)
@@ -32,7 +32,7 @@ Personalización visual profunda. Los temas de programación clásicos (Dracula,
 - [x] El botón de paleta funciona como toggle: primera pulsación navega a `/themes`, segunda pulsación vuelve a la ruta anterior
 - [x] Botón de volver en `/themes` es "← Volver" con borde
 - [x] Preview de syntax highlighting usa snippet Python con tokenización completa (todas las palabras coloreadas, no solo la primera por línea); los patrones multi-palabra (`def name`, `class Name`) se procesan antes que keywords individuales
-- [x] Monaco Editor cambia al tema `vs-dark` o `vs` según si el tema activo es dark (sin sufijo `-light`) o light (con sufijo `-light`)
+- [x] Monaco Editor usa `monacoTheme.ts` que lee las CSS variables del DOM (`--editor-bg`, `--editor-fg`, `--hl-*`, etc.) y define un tema personalizado `'vsweb-custom'` que refleja exactamente los colores del tema activo, incluyendo syntax highlighting
 - [x] Tema persiste entre recargas vía `localStorage`; al abrir carpeta sin `config.json` se conserva el tema guardado
 
 ## Fuera de alcance

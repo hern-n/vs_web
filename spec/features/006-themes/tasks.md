@@ -10,7 +10,7 @@
 - [x] Crear 12 archivos CSS de temas restantes (dracula → rose-pine)
 - [x] Crear `themes/tokens.ts` con objetos ThemeDef (todos los colores para preview)
 - [x] Definir `THEME_NAMES` y actualizar tipo `UserConfig.theme` a `string` en `schema.ts`
-- [x] Actualizar `defaults.ts`: `theme: 'monocolor'`
+- [x] Actualizar `defaults.ts`: `theme: 'one-dark'`
 - [x] Actualizar `manager.ts`: validar tema contra `THEME_NAMES`
 - [x] Importar `themes/index.css` en `main.tsx`
 - [x] Envolver `<App />` con `<BrowserRouter>` en `main.tsx`
@@ -47,12 +47,25 @@
 - [x] Actualizar `MonacoEditor.tsx`: tema Monaco según `config.theme.includes('-light')`
 
 ## Sesión 3 (verificación)
+ 
+ - [x] Verificar `npm run lint` (tsc --noEmit)
+ - [x] Verificar `npm run build`
+ - [x] Probar cambio de tema desde Settings (input text)
+ - [x] Probar galería `/themes` con todos los temas
+ - [x] Probar toggle del botón paleta en ActivityBar
+ - [x] Probar que Monaco cambia de tema correctamente
+ - [x] Probar tema inválido → mensaje de error
+ - [x] Mover a "Hecho" en `spec/constitution/roadmap.md`
 
-- [x] Verificar `npm run lint` (tsc --noEmit)
-- [x] Verificar `npm run build`
-- [x] Probar cambio de tema desde Settings (input text)
-- [x] Probar galería `/themes` con todos los temas
-- [x] Probar toggle del botón paleta en ActivityBar
-- [x] Probar que Monaco cambia de tema correctamente
-- [x] Probar tema inválido → mensaje de error
-- [x] Mover a "Hecho" en `spec/constitution/roadmap.md`
+## Sesión 4 (Monaco theme engine custom)
+
+- [x] Crear `src/lib/monacoTheme.ts` con `applyMonacoTheme()` que lee CSS vars del DOM y define tema Monaco `'vsweb-custom'`
+  - [x] Mapeo de `--editor-bg`/`--editor-fg` → `editor.background`/`editor.foreground`
+  - [x] Mapeo de `--hl-*` → token rules (keyword, string, comment, number, type, builtin, title, function, etc.)
+  - [x] Mapeo de `--color-border`, `--color-hover`, `--color-accent`, `--color-bg-*` → editor colors (scrollbar, widgets, line highlight, selection, brackets, etc.)
+  - [x] Detección automática dark/light base desde el valor de `--editor-bg`
+  - [x] Llamar `monaco.editor.setTheme('vsweb-custom')` tras definir
+- [x] Integrar en `MonacoEditor.tsx`:
+  - [x] Importar `applyMonacoTheme` y llamarlo en `useEffect` cuando `config.theme` cambia
+  - [x] Usar `theme: 'vsweb-custom'` en lugar de `'vs-dark'`/`'vs'`
+- [x] Build pasa con 0 errores

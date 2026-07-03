@@ -55,7 +55,7 @@ src/icons/
 
 src/config/
 ├── schema.ts                  ← theme: string
-├── defaults.ts                ← theme: 'monocolor'
+├── defaults.ts                ← theme: 'one-dark'
 └── manager.ts                 ← validar contra THEME_NAMES
 
 src/store/
@@ -631,7 +631,7 @@ export interface UserConfig {
 }
 ```
 
-`src/config/defaults.ts`: `theme: 'monocolor'`
+`src/config/defaults.ts`: `theme: 'one-dark'`
 
 `src/config/manager.ts`: validar contra `THEME_NAMES` en lugar de `'dark' | 'light'`
 
@@ -684,11 +684,24 @@ export interface UserConfig {
 - Título con icono SVG de paleta (sin emojis)
 - Preview de sintaxis: snippet Python, tokenizador que colorea **todas** las palabras de cada línea
 
-### Paso 14 — MonacoEditor.tsx
+### Paso 14 — monacoTheme.ts (nuevo) y MonacoEditor.tsx
 
-```typescript
-theme: config.theme.includes('-light') ? 'vs' : 'vs-dark'
-```
+Crear `src/lib/monacoTheme.ts` con una función que:
+
+1. Lee las CSS variables del `document.documentElement` vía `getComputedStyle().getPropertyValue()`
+2. Construye una definición de tema de Monaco con:
+   - `colors`: mapeo de `--editor-bg`, `--editor-fg`, `--color-border`, `--color-hover`, `--color-accent`, `--color-bg-secondary`, `--color-bg-tertiary` a `editor.background`, `editor.foreground`, `editorCursor.foreground`, `editor.selectionBackground`, `editor.lineHighlightBackground`, `editorLineNumber.*`, `editorWidget.*`, `editorSuggestWidget.*`, `editorHoverWidget.*`, `input.*`, `focusBorder`, `list.*`, `scrollbar*`, `editorGutter.*`, `minimap.*`
+   - `rules`: tokens mapeados de las variables `--hl-*` — `keyword`, `string`, `comment`, `number`, `type`, `type.identifier` (builtin), `function`/`entity.name.function` (title), más `identifier`, `delimiter`, `tag`, `attribute.*`, `variable`, `constant`, `operator`, `punctuation`
+3. Detecta si el tema es light basándose en el valor de `--editor-bg` (`#f...` o colores claros conocidos) para elegir `base: 'vs-dark' | 'vs'`
+4. Define el tema con `monaco.editor.defineTheme('vsweb-custom', { ... })`
+5. Lo aplica con `monaco.editor.setTheme('vsweb-custom')`
+
+En `MonacoEditor.tsx`:
+- Se importa `applyMonacoTheme`
+- Se llama en un `useEffect` dependiente de `config.theme`
+- El tema pasado a `useMonaco` es `'vsweb-custom'` en lugar de `'vs-dark'`/`'vs'`
+
+Esto reemplaza el enfoque anterior de usar los temas built-in de Monaco. Ahora Monaco refleja exactamente los colores CSS del tema activo, incluyendo syntax highlighting.
 
 ## Tokenizador (para preview de sintaxis en ThemePicker)
 

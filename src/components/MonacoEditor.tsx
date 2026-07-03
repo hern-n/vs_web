@@ -1,5 +1,6 @@
 import { useRef, useEffect } from 'react';
 import { useMonaco } from '../lib/useMonaco';
+import { applyMonacoTheme } from '../lib/monacoTheme';
 import type { UserConfig } from '../config/schema';
 import styles from './MonacoEditor.module.css';
 
@@ -25,12 +26,14 @@ export default function MonacoEditor({
 }: MonacoEditorProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const monacoTheme = config.theme.includes('-light') ? 'vs' : 'vs-dark';
+  useEffect(() => {
+    applyMonacoTheme();
+  }, [config.theme]);
 
   const { revealLine } = useMonaco(containerRef, {
     value: file.content,
     language: file.language,
-    theme: monacoTheme,
+    theme: 'vsweb-custom',
     fontFamily: config.fontFamily,
     fontSize: config.fontSize,
     tabSize: config.tabSize,

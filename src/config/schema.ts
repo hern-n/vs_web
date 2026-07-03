@@ -51,7 +51,7 @@ export function validateConfig(raw: unknown): ValidationResult {
   if (typeof obj.theme === 'string' && THEME_NAMES.includes(obj.theme as ThemeName)) {
     config.theme = obj.theme;
   } else if (obj.theme !== undefined) {
-    errors.push(`tema inválido: "${obj.theme}". Usando "monocolor".`);
+    errors.push(`tema inválido: "${obj.theme}". Usando "one-dark".`);
   }
 
   if (typeof obj.fontFamily === 'string' && obj.fontFamily.length > 0) {
