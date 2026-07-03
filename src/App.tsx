@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { Routes, Route } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { isFileSystemAccessSupported, openFile, openDirectory, saveFile, readDirectory } from './lib/fileSystem';
 import { registerCommand } from './lib/commands';
 import { saveSession, loadSession, saveDirectoryHandle, loadDirectoryHandle, clearIndexedDB, clearSession } from './lib/sessionStore';
@@ -244,9 +245,12 @@ function MainLayout() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<MainLayout />} />
-      <Route path="/themes" element={<ThemePicker />} />
-    </Routes>
+    <>
+      <Routes>
+        <Route path="/" element={<MainLayout />} />
+        <Route path="/themes" element={<ThemePicker />} />
+      </Routes>
+      <Analytics />
+    </>
   );
 }
