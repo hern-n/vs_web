@@ -1,0 +1,18 @@
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: 100px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--tab-fg);
+  font-size: 14px;
+}

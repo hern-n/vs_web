@@ -1,0 +1,133 @@
+.explorer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.header {
+  padding: 8px 12px;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--tab-fg);
+  border-bottom: 1px solid var(--sidebar-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: default;
+  min-width: 0;
+}
+
+.folderName {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 11px;
+  color: var(--tab-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.headerActions {
+  display: flex;
+  gap: 2px;
+}
+
+.headerBtn {
+  background: none;
+  border: none;
+  color: var(--tab-fg);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  line-height: 1;
+  border-radius: 2px;
+}
+
+.headerBtn:hover {
+  background: var(--color-hover);
+}
+
+.tree {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.newEntry {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-size: 13px;
+}
+
+.icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.newEntryInput {
+  flex: 1;
+  font-size: 13px;
+  font-family: var(--font-ui);
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-accent);
+  color: var(--color-fg);
+  outline: none;
+  padding: 1px 4px;
+  min-width: 0;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 24px 16px;
+  color: var(--tab-fg);
+  font-size: 13px;
+  text-align: center;
+  gap: 16px;
+}
+
+.emptyText {
+  margin: 0;
+}
+
+.emptyActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 200px;
+}
+
+.emptyBtn {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-family: var(--font-ui);
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  color: var(--color-fg);
+  cursor: pointer;
+  border-radius: 2px;
+  text-align: center;
+}
+
+.emptyBtn:hover {
+  background: var(--color-hover);
+}

@@ -1,0 +1,97 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root,
+.theme-dark {
+  --activity-bar-width: 48px;
+  --sidebar-width: 260px;
+  --status-bar-height: 22px;
+  --tab-height: 35px;
+
+  --color-bg: #1e1e1e;
+  --color-fg: #cccccc;
+  --color-bg-secondary: #252526;
+  --color-bg-tertiary: #2d2d2d;
+  --color-border: #3c3c3c;
+  --color-hover: #2a2a2a;
+  --color-active: #37373d;
+  --color-accent: #007acc;
+  --color-accent-fg: #ffffff;
+
+  --activity-bar-bg: #333333;
+  --activity-bar-fg: #858585;
+  --activity-bar-active-fg: #ffffff;
+  --activity-bar-indicator: #007acc;
+
+  --sidebar-bg: #252526;
+  --sidebar-fg: #cccccc;
+  --sidebar-border: #3c3c3c;
+
+  --editor-bg: #1e1e1e;
+  --editor-fg: #cccccc;
+
+  --tab-bg: #2d2d2d;
+  --tab-active-bg: #1e1e1e;
+  --tab-active-border: #007acc;
+  --tab-fg: #969696;
+  --tab-active-fg: #ffffff;
+  --tab-hover-bg: #353535;
+
+  --status-bar-bg: #007acc;
+  --status-bar-fg: #ffffff;
+
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+  --font-size: 13px;
+  --font-size-editor: 14px;
+}
+
+.theme-light {
+  --color-bg: #ffffff;
+  --color-fg: #333333;
+  --color-bg-secondary: #f3f3f3;
+  --color-bg-tertiary: #e8e8e8;
+  --color-border: #e0e0e0;
+  --color-hover: #e8e8e8;
+  --color-active: #d6ebff;
+  --color-accent: #0066b8;
+  --color-accent-fg: #ffffff;
+
+  --activity-bar-bg: #2c2c2c;
+  --activity-bar-fg: #858585;
+  --activity-bar-active-fg: #ffffff;
+  --activity-bar-indicator: #0066b8;
+
+  --sidebar-bg: #f3f3f3;
+  --sidebar-fg: #333333;
+  --sidebar-border: #e0e0e0;
+
+  --editor-bg: #ffffff;
+  --editor-fg: #333333;
+
+  --tab-bg: #f3f3f3;
+  --tab-active-bg: #ffffff;
+  --tab-active-border: #0066b8;
+  --tab-fg: #666666;
+  --tab-active-fg: #333333;
+  --tab-hover-bg: #e8e8e8;
+
+  --status-bar-bg: #0066b8;
+  --status-bar-fg: #ffffff;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: var(--font-size);
+  color: var(--color-fg);
+  background: var(--color-bg);
+}

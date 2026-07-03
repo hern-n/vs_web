@@ -1,0 +1,11 @@
+.banner {
+  background: #8b5e00;
+  color: #ffffff;
+  padding: 8px 16px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.banner p {
+  margin: 0;
+}

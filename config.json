@@ -1,0 +1,22 @@
+{
+  "theme": "dark",
+  "fontFamily": "'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace",
+  "fontSize": 14,
+  "tabSize": 2,
+  "wordWrap": "off",
+  "lineNumbers": "on",
+  "minimap": true,
+  "sidebarWidth": 260,
+  "explorer": {
+    "autoReveal": true
+  },
+  "keybindings": [
+    { "key": "Ctrl+S", "command": "save" },
+    { "key": "Ctrl+O", "command": "openFile" },
+    { "key": "Ctrl+Q", "command": "closeTab" },
+    { "key": "Ctrl+Tab", "command": "nextTab" },
+    { "key": "Ctrl+Shift+Tab", "command": "prevTab" },
+    { "key": "Ctrl+,", "command": "openConfig" },
+    { "key": "Ctrl+F", "command": "find" }
+  ]
+}

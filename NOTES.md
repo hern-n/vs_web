@@ -1,0 +1,4 @@
+- Añadir funetes NF
+- Copiar los iconos de archvios y carpetas desde devdashboard
+- Añadir temas (los mismos que en devdashboard)
+- Añadir svgs en vez de emogis

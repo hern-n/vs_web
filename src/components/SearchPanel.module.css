@@ -1,0 +1,111 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.header {
+  padding: 8px 12px;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--tab-fg);
+  border-bottom: 1px solid var(--sidebar-border);
+}
+
+.inputGroup {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input {
+  width: 100%;
+  padding: 4px 8px;
+  font-size: 13px;
+  font-family: var(--font-ui);
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  color: var(--color-fg);
+  outline: none;
+  border-radius: 2px;
+}
+
+.input:focus {
+  border-color: var(--color-accent);
+}
+
+.toggles {
+  display: flex;
+  gap: 4px;
+}
+
+.toggle {
+  padding: 2px 8px;
+  font-size: 11px;
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  color: var(--tab-fg);
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.toggle:hover {
+  background: var(--color-hover);
+}
+
+.toggleActive {
+  background: var(--color-accent);
+  color: var(--color-accent-fg);
+  border-color: var(--color-accent);
+}
+
+.results {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.status {
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--tab-fg);
+}
+
+.resultCount {
+  padding: 6px 12px;
+  font-size: 11px;
+  color: var(--tab-fg);
+  border-bottom: 1px solid var(--sidebar-border);
+}
+
+.resultItem {
+  display: flex;
+  gap: 4px;
+  padding: 3px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--sidebar-fg);
+  overflow: hidden;
+}
+
+.resultItem:hover {
+  background: var(--color-hover);
+}
+
+.resultFile {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.resultLine {
+  color: var(--tab-fg);
+  flex-shrink: 0;
+}
+
+.resultContent {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--tab-fg);
+}

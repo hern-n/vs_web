@@ -1,0 +1,36 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--status-bar-height);
+  background: var(--status-bar-bg);
+  color: var(--status-bar-fg);
+  font-size: 12px;
+  padding: 0 8px;
+  user-select: none;
+}
+
+.left,
+.right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.item {
+  white-space: nowrap;
+}
+
+.button {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+.button:hover {
+  opacity: 0.8;
+}

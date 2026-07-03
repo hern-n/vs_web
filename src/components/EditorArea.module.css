@@ -1,0 +1,12 @@
+.area {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  background: var(--editor-bg);
+}
+
+.editorWrapper {
+  flex: 1;
+  min-height: 0;
+}
