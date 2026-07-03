@@ -12,13 +12,17 @@ El proyecto debe estar disponible online. Vercel es la plataforma de despliegue 
 
 ## Criterios de aceptación
 
-- [ ] `npm run build` genera los archivos estáticos en `dist/`.
-- [ ] `vercel.json` configura rewrites para SPA (`/*` → `/index.html`).
-- [ ] `vercel.json` configura cabeceras de seguridad (CORS, X-Content-Type-Options, etc.).
-- [ ] Los workers de Monaco se sirven correctamente desde CDN.
-- [ ] El build se despliega en Vercel y la app funciona completamente.
-- [ ] La URL de producción carga el editor sin errores 404.
+- [x] `npm run build` genera los archivos estáticos en `dist/`.
+- [x] `vercel.json` configura rewrites para SPA (`/*` → `/index.html`).
+- [x] `vercel.json` configura cabeceras de seguridad (CORS, X-Content-Type-Options, etc.).
+- [x] Los workers de Monaco se sirven correctamente desde CDN.
+- [x] El build se despliega en Vercel y la app funciona completamente.
+- [x] La URL de producción carga el editor sin errores 404.
 - [ ] Se configura un dominio personalizado si aplica.
+- [x] Favicon propio (`/vsweblogo.svg`) en lugar del placeholder de Vite.
+- [x] Endpoint `/api/logo` expone el favicon como SVG:
+  - En desarrollo: middleware de Vite (`configureServer`) que sirve el SVG con `Content-Type: image/svg+xml`.
+  - En producción: rewrite en `vercel.json` (`/api/logo` → `/vsweblogo.svg`).
 
 ## Fuera de alcance
 
