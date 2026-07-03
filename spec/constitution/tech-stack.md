@@ -16,8 +16,8 @@
 ## Archivos clave
 
 - `src/App.tsx` — Componente raíz, orquesta el layout completo con rutas (`/` y `/themes`).
-- `src/components/Editor.tsx` — Wrapper sobre Monaco Editor con configuración reactiva.
-- `src/components/Explorer.tsx` — Árbol de archivos del directorio abierto.
+- `src/components/editor/Editor.tsx` — Wrapper sobre Monaco Editor con configuración reactiva.
+- `src/components/sidebar/Explorer.tsx` — Árbol de archivos del directorio abierto.
 - `src/lib/fileSystem.ts` — Capa de abstracción sobre File System Access API.
 - `src/config/schema.ts` — Schema de `config.json` con tipos y defaults.
 - `src/config/manager.ts` — Carga, guarda y valida la configuración del usuario.

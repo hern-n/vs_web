@@ -11,12 +11,12 @@ Configurar Vite para producción con output en `dist/`. Crear `vercel.json` en l
    - `outDir: 'dist'`.
    - `chunkSizeWarningLimit: 500`.
    - `rollupOptions.output.manualChunks` — Separar `monaco-editor` en chunk propio (grande).
-   - Plugin `api-logo` con `configureServer` que agrega middleware para `/api/logo` que lee `public/vsweblogo.svg` y lo sirve con `Content-Type: image/svg+xml`.
+    - Plugin `api-logo` con `configureServer` que agrega middleware para `/api/logo` que lee `public/logo.svg` y lo sirve con `Content-Type: image/svg+xml`.
 2. **`vercel.json`** — Configuración:
    ```json
    {
      "rewrites": [
-       { "source": "/api/logo", "destination": "/vsweblogo.svg" },
+        { "source": "/api/logo", "destination": "/logo.svg" },
        { "source": "/(.*)", "destination": "/index.html" }
      ],
      "headers": [
@@ -29,8 +29,8 @@ Configurar Vite para producción con output en `dist/`. Crear `vercel.json` en l
      ]
    }
    ```
-3. **`public/vsweblogo.svg`** — Logo SVG con círculo blanco de fondo, usado como favicon y expuesto en `/api/logo`.
-4. **`index.html`** — `<link rel="icon" type="image/svg+xml" href="/vsweblogo.svg" />`.
+3. **`public/logo.svg`** — Logo SVG con círculo blanco de fondo, usado como favicon y expuesto en `/api/logo`.
+4. **`index.html`** — `<link rel="icon" type="image/svg+xml" href="/logo.svg" />`.
 5. **`package.json`** — Añadir `"vercel-build": "npm run build"` script.
 6. **Probar build** — `npm run build` + `npm run preview` para verificar funcionamiento local.
 7. **Desplegar** — `npx vercel --prod`.

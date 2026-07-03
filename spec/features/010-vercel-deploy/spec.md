@@ -19,10 +19,10 @@ El proyecto debe estar disponible online. Vercel es la plataforma de despliegue 
 - [x] El build se despliega en Vercel y la app funciona completamente.
 - [x] La URL de producción carga el editor sin errores 404.
 - [ ] Se configura un dominio personalizado si aplica.
-- [x] Favicon propio (`/vsweblogo.svg`) en lugar del placeholder de Vite.
+- [x] Favicon propio (`/logo.svg`) en lugar del placeholder de Vite.
 - [x] Endpoint `/api/logo` expone el favicon como SVG:
   - En desarrollo: middleware de Vite (`configureServer`) que sirve el SVG con `Content-Type: image/svg+xml`.
-  - En producción: rewrite en `vercel.json` (`/api/logo` → `/vsweblogo.svg`).
+  - En producción: rewrite en `vercel.json` (`/api/logo` → `/logo.svg`).
 
 ## Fuera de alcance
 
