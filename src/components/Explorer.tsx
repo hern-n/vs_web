@@ -11,14 +11,14 @@ interface ExplorerProps {
   directoryHandle: FileSystemDirectoryHandle | null;
   onOpenFile?: () => void;
   onOpenFolder?: () => void;
+  onCloseFolder?: () => void;
 }
 
-export default function Explorer({ directoryHandle, onOpenFile, onOpenFolder }: ExplorerProps) {
+export default function Explorer({ directoryHandle, onOpenFile, onOpenFolder, onCloseFolder }: ExplorerProps) {
   const [entries, setEntries] = useState<FileEntry[]>([]);
   const [newEntryTarget, setNewEntryTarget] = useState<{ name: string; kind: 'file' | 'directory' } | null>(null);
   const [folderMenu, setFolderMenu] = useState<{ x: number; y: number } | null>(null);
   const editorOpenFile = useEditorStore(s => s.openFile);
-  const setDirectoryHandle = useEditorStore(s => s.setDirectoryHandle);
 
   const refresh = useCallback(async () => {
     if (!directoryHandle) return;
@@ -78,7 +78,7 @@ export default function Explorer({ directoryHandle, onOpenFile, onOpenFolder }: 
   };
 
   const handleCloseFolder = () => {
-    setDirectoryHandle(null);
+    onCloseFolder?.();
   };
 
   if (!directoryHandle) {

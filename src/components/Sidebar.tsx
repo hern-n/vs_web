@@ -8,9 +8,10 @@ interface SidebarProps {
   activeView: 'explorer' | 'search' | 'settings' | null;
   onOpenFile?: () => void;
   onOpenFolder?: () => void;
+  onCloseFolder?: () => void;
 }
 
-export default function Sidebar({ activeView, onOpenFile, onOpenFolder }: SidebarProps) {
+export default function Sidebar({ activeView, onOpenFile, onOpenFolder, onCloseFolder }: SidebarProps) {
   const directoryHandle = useEditorStore(s => s.directoryHandle);
 
   if (!activeView) return null;
@@ -18,7 +19,7 @@ export default function Sidebar({ activeView, onOpenFile, onOpenFolder }: Sideba
   return (
     <aside className={styles.sidebar}>
       {activeView === 'explorer' && (
-        <Explorer directoryHandle={directoryHandle} onOpenFile={onOpenFile} onOpenFolder={onOpenFolder} />
+        <Explorer directoryHandle={directoryHandle} onOpenFile={onOpenFile} onOpenFolder={onOpenFolder} onCloseFolder={onCloseFolder} />
       )}
       {activeView === 'search' && (
         <SearchPanel />

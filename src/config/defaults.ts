@@ -9,7 +9,7 @@ export function getDefaultConfig(): UserConfig {
     wordWrap: 'off',
     lineNumbers: 'on',
     minimap: true,
-    sidebarWidth: 260,
+    sidebarWidth: 320,
     explorer: {
       autoReveal: true,
     },

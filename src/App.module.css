@@ -12,3 +12,17 @@
   flex: 1;
   min-height: 0;
 }
+
+.resizeHandle {
+  width: 4px;
+  cursor: col-resize;
+  flex-shrink: 0;
+  background: transparent;
+  position: relative;
+  z-index: 10;
+}
+
+.resizeHandle:hover {
+  background: var(--color-accent);
+  opacity: 0.4;
+}
