@@ -1,4 +1,29 @@
-name: vs_web
+name: vs-web
+description: Editor web ligero similar a VS Code, sin backend, basado en Monaco Editor y File System Access API
+author: Hernán
+version: 0.0.1
 technologies:
-  - Node.js
-lastModified: '2026-07-03T14:27:56.440Z'
+  - TypeScript
+  - React
+  - Monaco Editor
+  - Vite
+  - Zustand
+  - React Router
+  - CSS Modules
+  - ESLint
+  - Prettier
+  - File System Access API
+  - Vercel
+repository: https://github.com/hern-n/vs_web.git
+homepage: https://vs-web.vercel.app
+license: MIT
+tags:
+  - web
+  - editor
+  - monaco
+  - react
+  - typescript
+  - vite
+  - code-editor
+  - vercel
+lastModified: '2026-07-05T14:01:31.914Z'
